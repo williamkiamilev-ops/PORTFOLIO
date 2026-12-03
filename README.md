@@ -21,7 +21,7 @@ I'm a Financial Technology student at the University of Delaware (graduating May
 | Financial modeling | 4 |
 
 ## My projects
-
+- [My second project](projects/project-2.md)
 - [Treasury Watch Pro: Crypto Treasury Analytics Platform](projects/project-1.md)
 
 ## Contact
