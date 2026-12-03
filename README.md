@@ -22,7 +22,7 @@ I'm a Financial Technology student at the University of Delaware (graduating May
 
 ## My projects
 - [Project 1](projects/project-1.md)
-- [My second project](project-2)
+- [My second project](project-2.md)
 
 ## Contact
 
