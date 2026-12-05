@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<!-- Note: your résumé lists your degree as Financial Technology (not Business Analytics), so the page uses that wording. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>William Kiamilev | Portfolio</title>
+<meta name="description" content="William Kiamilev, Financial Technology student at the University of Delaware seeking a data analyst role.">
+<style>
+  :root {
+    --bg: #f6f8fa;
+    --surface: #ffffff;
+    --ink: #1c2b3a;
+    --muted: #5b6b7b;
+    --line: #e1e7ed;
+    --accent: #1f5f8b;
+    --accent-soft: #e6f0f7;
+    --radius: 14px;
+    --shadow: 0 1px 2px rgba(28,43,58,.04), 0 6px 20px rgba(28,43,58,.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+  /* Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex; gap: 22px; overflow-x: auto;
+    padding-top: 14px; padding-bottom: 14px;
+    scrollbar-width: none;
+  }
+  nav .wrap::-webkit-scrollbar { display: none; }
+  nav a {
+    color: var(--muted); text-decoration: none;
+    font-size: 14px; font-weight: 500; white-space: nowrap;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1c2b3a 0%, #24496a 100%);
+    color: #fff;
+    padding: 64px 0 56px;
+  }
+  header .wrap {
+    display: flex; align-items: center; gap: 40px;
+  }
+  .photo {
+    width: 180px; height: 180px; flex-shrink: 0;
+    border-radius: 50%; object-fit: cover;
+    border: 4px solid rgba(255,255,255,.85);
+    box-shadow: 0 8px 30px rgba(0,0,0,.25);
+  }
+  header h1 { font-size: 42px; line-height: 1.15; letter-spacing: -.5px; }
+  header .headline {
+    margin-top: 10px; font-size: 18px; color: #cfdeea;
+  }
+  header .meta {
+    margin-top: 16px; font-size: 14px; color: #a9c0d3;
+  }
+
+  /* Sections */
+  section { padding: 56px 0 8px; }
+  section:last-of-type { padding-bottom: 64px; }
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 2px;
+    color: var(--accent); margin-bottom: 20px; font-weight: 700;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+  }
+  .card + .card { margin-top: 16px; }
+  .about p { font-size: 17px; color: var(--ink); }
+  .about p + p { margin-top: 12px; }
+
+  .row-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    gap: 12px; flex-wrap: wrap;
+  }
+  .row-head h3 { font-size: 19px; }
+  .date { font-size: 14px; color: var(--muted); white-space: nowrap; }
+  .sub { color: var(--muted); font-size: 15px; margin-top: 2px; }
+  ul.points { margin-top: 14px; padding-left: 20px; }
+  ul.points li { margin-bottom: 8px; color: #33475a; }
+  ul.points li::marker { color: var(--accent); }
+  .note { margin-top: 10px; font-size: 15px; color: #33475a; }
+
+  /* Skills */
+  .skill-group + .skill-group { margin-top: 20px; }
+  .skill-group h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+  .tags li {
+    background: var(--accent-soft); color: var(--accent);
+    border-radius: 999px; padding: 6px 14px;
+    font-size: 14px; font-weight: 500;
+  }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .project {
+    display: block; text-decoration: none; color: var(--ink);
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .project:hover, .project:focus-visible {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 28px rgba(31,95,139,.14);
+  }
+  .project .label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px;
+    color: var(--muted); font-weight: 600;
+  }
+  .project h3 { font-size: 19px; margin-top: 6px; }
+  .project p { margin-top: 8px; color: #33475a; font-size: 15px; }
+  .project .go { margin-top: 14px; display: inline-block; color: var(--accent); font-weight: 600; font-size: 14px; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); margin-bottom: 18px; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff;
+    text-decoration: none; padding: 12px 26px; border-radius: 999px;
+    font-weight: 600;
+  }
+  .btn:hover { background: #174a6d; }
+
+  footer { text-align: center; color: var(--muted); font-size: 13px; padding: 24px 0 40px; }
+
+  /* Phone */
+  @media (max-width: 680px) {
+    header { padding: 44px 0 40px; }
+    header .wrap { flex-direction: column; text-align: center; gap: 22px; }
+    .photo { width: 140px; height: 140px; }
+    header h1 { font-size: 32px; }
+    header .headline { font-size: 16px; }
+    section { padding-top: 40px; }
+    .card { padding: 20px; }
+    .about p { font-size: 16px; }
+    .projects { grid-template-columns: 1fr; }
+    .row-head h3 { font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <img class="photo" width="540" height="540" alt="Portrait of William Kiamilev" src="https://github.com/user-attachments/assets/b9f80549-9938-404b-853f-06cb546bc633">
+    <div>
+      <h1>William Kiamilev</h1>
+      <p class="headline">Financial Technology student turning financial data into clear, decision-ready analysis</p>
+      <p class="meta">University of Delaware · Newark, DE</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <h2>About me</h2>
+      <div class="card about">
+        <p>I'm a Financial Technology student at the University of Delaware with two years of financial analyst experience at a HEICO-backed startup, where I worked on cash flow forecasting, budgeting, reconciliation and financial reporting.</p>
+        <p>I'm currently taking advanced coursework in machine learning and data science for finance (Python, R), and I built a crypto treasury analytics platform that validates holdings data for 13 public companies representing $76B+ in crypto assets.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <article class="card">
+        <div class="row-head">
+          <h3>Financial Analyst Intern</h3>
+          <span class="date">2023 – 2025</span>
+        </div>
+        <p class="sub">Chip Design Systems, HEICO-backed startup ($8M valuation) · Newark, DE</p>
+        <ul class="points">
+          <li>Analyzed monthly burn rates and cash flows to forecast run-rate, identifying $10,000 in unnecessary purchases and recommending benefits adjustments that extended runway by ~$5,000 per month.</li>
+          <li>Produced monthly financial reports and burn-rate analysis using a rolling-average method, presenting results directly to management.</li>
+          <li>Closed monthly financial periods and reconciled bank accounts for accurate reporting to management and HEICO Corporation.</li>
+          <li>Delivered two years of financial statements (P&amp;L, Balance Sheet, Cash Flow) for CDS INC and CDS Global for HEICO Corporation's due diligence.</li>
+          <li>Led a cross-functional website project, managing a developer and graphic designer and delivering on schedule and 40% under budget ($3K vs. $5K).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <article class="card">
+        <div class="row-head">
+          <h3>University of Delaware</h3>
+          <span class="date">Expected May 2027</span>
+        </div>
+        <p class="sub">B.S. in Financial Technology · GPA 3.4 · Newark, DE</p>
+        <p class="note"><strong>Relevant coursework:</strong> Financial Modeling, Data Analysis, Investment Analysis, Fintech &amp; Data Science for Finance (in progress), Advanced Machine Learning (in progress)</p>
+        <p class="note"><strong>Competition:</strong> Deloitte Case Competition (Spring 2026)</p>
+      </article>
+      <article class="card">
+        <div class="row-head">
+          <h3>Delaware Technical Community College</h3>
+          <span class="date">December 2024</span>
+        </div>
+        <p class="sub">A.A. in Business Administration · GPA 3.8 · Wilmington, DE</p>
+        <p class="note">Summa Cum Laude · President's List</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <div class="card">
+        <div class="skill-group">
+          <h3>Data &amp; Technical</h3>
+          <ul class="tags">
+            <li>Python (Pandas, Jupyter)</li>
+            <li>R</li>
+            <li>Machine Learning</li>
+            <li>Regression</li>
+            <li>Classification</li>
+            <li>Model Evaluation</li>
+            <li>API Integration</li>
+            <li>AI-Assisted Development (Lovable, OpenAI Codex)</li>
+            <li>Google Sheets</li>
+            <li>Excel</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Quantitative &amp; Research</h3>
+          <ul class="tags">
+            <li>Financial Modeling</li>
+            <li>Valuation (mNAV, DCF, Comps)</li>
+            <li>Technical Analysis</li>
+            <li>Due Diligence</li>
+            <li>Trend Analysis</li>
+            <li>Investment &amp; Market Research</li>
+          </ul>
+        </div>
+        <div class="skill-group">
+          <h3>Finance &amp; Operations</h3>
+          <ul class="tags">
+            <li>Cash Flow Forecasting</li>
+            <li>Burn-Rate Forecasting</li>
+            <li>Budgeting</li>
+            <li>Account Reconciliation</li>
+            <li>Financial Reporting</li>
+            <li>Investor Communications</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>My projects</h2>
+      <div class="projects">
+        <a class="card project" href="projects/project-1.html">
+          <span class="label">Project 1</span>
+          <h3>Treasury Watch Pro</h3>
+          <p>A crypto treasury analytics platform with validated holdings data for 13 public companies ($76B+) and a portfolio simulator benchmarked against the S&amp;P 500.</p>
+          <span class="go">View project →</span>
+        </a>
+        <a class="card project" href="projects/project-2.html">
+          <span class="label">Project 2</span>
+          <h3>My second project</h3>
+          <span class="go">View project →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="card contact">
+        <p>Open to data analyst opportunities. Let's connect.</p>
+        <a class="btn" href="https://www.linkedin.com/in/william-kiamilev" target="_blank" rel="noopener">Connect on LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© William Kiamilev</footer>
+
+</body>
+</html>
